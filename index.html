@@ -6,10 +6,10 @@
   <meta name="description" content="SafeRoute — Safer Journeys, Stronger Communities. Preference-weighted route scoring for women commuters in Pune." />
   <title>SafeRoute — Safer Journeys, Stronger Communities</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Apple/Google + Instrument Sans + DM Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -25,21 +25,21 @@
   ═══════════════════════════════════════════════════════ -->
   <div id="decoy-screen" class="decoy-screen" aria-hidden="true" hidden>
     <div class="decoy-inner">
-      <h1>🌦 Pune Daily Weather & PMPML Bus Timings</h1>
+      <h1>Pune Daily Weather &amp; PMPML Bus Timings</h1>
       <div class="decoy-weather">
-        <div class="weather-card"><span class="weather-icon">🌤</span><strong>29°C</strong><br>Partly Cloudy</div>
-        <div class="weather-card"><span class="weather-icon">💧</span><strong>68%</strong><br>Humidity</div>
-        <div class="weather-card"><span class="weather-icon">🌬</span><strong>12 km/h</strong><br>Wind NW</div>
+        <div class="weather-card"><strong>29°C</strong><br />Partly Cloudy</div>
+        <div class="weather-card"><strong>68%</strong><br />Humidity</div>
+        <div class="weather-card"><strong>12 km/h</strong><br />Wind NW</div>
       </div>
       <div class="decoy-bus">
-        <h2>🚍 PMPML Live Bus Arrivals</h2>
+        <h2>PMPML Live Bus Arrivals</h2>
         <table class="bus-table">
           <thead><tr><th>Route</th><th>Destination</th><th>ETA</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>Route 101</td><td>Swargate → Kothrud</td><td>4 min</td><td>On Time</td></tr>
-            <tr><td>Route 55</td><td>Shivajinagar → FC Road</td><td>8 min</td><td>On Time</td></tr>
-            <tr><td>Route 72</td><td>Deccan → Viman Nagar</td><td>12 min</td><td>Delayed 3 min</td></tr>
-            <tr><td>Route 11</td><td>Koregaon Park → Hadapsar</td><td>18 min</td><td>On Time</td></tr>
+            <tr><td>Route 101</td><td>Swargate to Kothrud</td><td>4 min</td><td>On Time</td></tr>
+            <tr><td>Route 55</td><td>Shivajinagar to FC Road</td><td>8 min</td><td>On Time</td></tr>
+            <tr><td>Route 72</td><td>Deccan to Viman Nagar</td><td>12 min</td><td>Delayed 3 min</td></tr>
+            <tr><td>Route 11</td><td>Koregaon Park to Hadapsar</td><td>18 min</td><td>On Time</td></tr>
           </tbody>
         </table>
       </div>
@@ -55,7 +55,12 @@
     <!-- ── HEADER ─────────────────────────────────────────── -->
     <header class="app-header" role="banner">
       <div class="header-left">
-        <div class="logo-mark" aria-hidden="true">🛡</div>
+        <div class="logo-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
         <div class="logo-text">
           <span class="logo-name" data-i18n="appName">SafeRoute</span>
           <span class="logo-tagline" data-i18n="tagline">Safer Journeys, Stronger Communities</span>
@@ -63,54 +68,77 @@
       </div>
 
       <div class="header-center">
-        <!-- Main View Switcher -->
         <div class="segmented-control" role="tablist" aria-label="Application views">
-          <button class="seg-btn active" id="tab-commuter" role="tab" aria-selected="true" aria-controls="view-commuter" data-i18n="commuterTab">Commuter View</button>
-          <button class="seg-btn" id="tab-dashboard" role="tab" aria-selected="false" aria-controls="view-dashboard" data-i18n="dashboardTab">Civic &amp; Institutional Dashboard</button>
+          <button class="seg-btn active" id="tab-commuter" role="tab" aria-selected="true" aria-controls="view-commuter">
+            <span data-i18n="commuterTab">Commuter View</span>
+          </button>
+          <button class="seg-btn" id="tab-dashboard" role="tab" aria-selected="false" aria-controls="view-dashboard">
+            <span data-i18n="dashboardTab">Civic &amp; Institutional Dashboard</span>
+          </button>
         </div>
       </div>
 
       <div class="header-right">
-        <!-- Language Switcher -->
         <div class="lang-switcher" role="group" aria-label="Language selection">
           <button class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
           <button class="lang-btn" data-lang="hi" aria-pressed="false">हिं</button>
           <button class="lang-btn" data-lang="mr" aria-pressed="false">मराठी</button>
         </div>
 
-        <!-- Utility Buttons -->
-        <button class="util-btn" id="lite-mode-btn" aria-pressed="false" title="Toggle Lite Mode" data-i18n="liteMode">
-          ⚡ <span data-i18n="liteMode">Lite Mode</span>
+        <button class="util-btn" id="api-key-btn" title="Set Google Maps Embed API Key">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+          <span>Maps Key</span>
         </button>
-        <button class="util-btn" id="api-key-btn" title="Set Google Maps Embed API Key">🗺 Maps Key</button>
-        <button class="util-btn btn-hide" id="quick-hide-btn" aria-label="Quick Hide" title="Quick Hide — switches to decoy screen" data-i18n="quickHide">
-          👁 <span data-i18n="quickHide">Quick Hide</span>
+        <button class="util-btn btn-hide" id="quick-hide-btn" aria-label="Quick Hide" title="Quick Hide — switches to decoy screen">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          <span data-i18n="quickHide">Quick Hide</span>
         </button>
       </div>
     </header>
 
-    <!-- ── ACCESSIBILITY TOP BAR ──────────────────────────── -->
-    <div class="a11y-bar" role="toolbar" aria-label="Accessibility controls">
-      <button class="a11y-btn" id="listen-route-btn" aria-label="Listen to route conditions" data-i18n="listenRoute">
-        🔊 <span data-i18n="listenRoute">Listen to Route</span>
-      </button>
-      <div class="a11y-group" aria-label="Text size">
-        <span class="a11y-label" data-i18n="textSize">Text Size</span>
-        <button class="a11y-size-btn" data-size="sm" aria-label="Small text">A−</button>
-        <button class="a11y-size-btn active" data-size="base" aria-label="Normal text">A</button>
-        <button class="a11y-size-btn" data-size="lg" aria-label="Large text">A+</button>
+    <!-- ── CENTERED MONOCHROME TOP UTILITY / ACCESSIBILITY BAR ── -->
+    <div class="a11y-dock-wrap">
+      <div class="a11y-bar" role="toolbar" aria-label="Accessibility and utility controls">
+        <button class="a11y-btn" id="listen-route-btn" aria-pressed="false" aria-label="Listen to route conditions">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span data-i18n="listenRoute">Listen to Route</span>
+        </button>
+
+        <div class="a11y-divider" aria-hidden="true"></div>
+
+        <div class="a11y-group" role="group" aria-label="Text size">
+          <span class="a11y-label" data-i18n="textSize">Text Size</span>
+          <button class="a11y-size-btn" data-size="sm" aria-pressed="false" aria-label="Small text">A−</button>
+          <button class="a11y-size-btn active" data-size="base" aria-pressed="true" aria-label="Normal text">A</button>
+          <button class="a11y-size-btn" data-size="lg" aria-pressed="false" aria-label="Large text">A+</button>
+        </div>
+
+        <div class="a11y-divider" aria-hidden="true"></div>
+
+        <button class="a11y-btn" id="high-contrast-btn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8l5-3"/><path d="M12 13l7-4"/><path d="M12 18l5-3"/></svg>
+          <span data-i18n="highContrast">High Contrast</span>
+        </button>
+
+        <button class="a11y-btn" id="reduced-motion-btn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="10" y1="9" x2="10" y2="15"/><line x1="14" y1="9" x2="14" y2="15"/></svg>
+          <span data-i18n="reducedMotion">Reduced Motion</span>
+        </button>
+
+        <button class="a11y-btn" id="step-free-global-btn" aria-pressed="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M12 8v5l4 2v4"/><path d="M9 11h5"/><circle cx="10" cy="17" r="4"/></svg>
+          <span data-i18n="stepFree">Step-Free</span>
+        </button>
+
+        <button class="a11y-btn" id="lite-mode-btn" aria-pressed="false" title="Toggle Data Saver / Lite Mode">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="liteMode">Data Saver</span>
+        </button>
       </div>
-      <button class="a11y-btn" id="high-contrast-btn" aria-pressed="false" data-i18n="highContrast">
-        ◑ <span data-i18n="highContrast">High Contrast</span>
-      </button>
-      <button class="a11y-btn" id="reduced-motion-btn" aria-pressed="false" data-i18n="reducedMotion">
-        ⏸ <span data-i18n="reducedMotion">Reduced Motion</span>
-      </button>
-      <button class="a11y-btn active-filter" id="step-free-global-btn" aria-pressed="false" data-i18n="stepFree">
-        ♿ <span data-i18n="stepFree">Step-Free</span>
-      </button>
+
       <div class="lite-badge" id="lite-badge" hidden>
-        <span>⚡ Data Saver Active • ~38 KB</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span>Data Saver Active • ~38 KB</span>
       </div>
     </div>
 
@@ -119,399 +147,495 @@
     ═══════════════════════════════════════════════════════ -->
     <main id="main-content" role="main">
       <section id="view-commuter" class="view-section active" role="tabpanel" aria-labelledby="tab-commuter">
+        <div class="commuter-shell">
 
-        <!-- Free Badge -->
-        <div class="trust-badge" aria-label="Free for individuals">
-          <span class="badge-dot"></span>
-          <span data-i18n="freeTag">Free for Individuals</span>
-        </div>
-
-        <!-- Disclaimer -->
-        <div class="safety-disclaimer" role="note">
-          <span class="disclaimer-icon" aria-hidden="true">ℹ️</span>
-          <span data-i18n="disclaimer">Condition scores reflect community-verified reports and public data—not a guarantee of safety.</span>
-        </div>
-
-        <!-- ── MAIN SPLIT LAYOUT ───────────────────────────── -->
-        <div class="commuter-layout">
-
-          <!-- LEFT PANEL: Controls -->
-          <aside class="controls-panel" aria-label="Route planning controls">
-
-            <!-- Route Inputs -->
-            <div class="input-group">
-              <label for="origin-select" class="input-label" data-i18n="origin">Starting Point</label>
-              <select id="origin-select" class="input-select" aria-label="Select origin">
-                <!-- Populated by JS -->
-              </select>
-              <input type="text" id="origin-custom" class="input-text" placeholder="Enter custom address…" hidden aria-hidden="true" />
+          <!-- Centered Trust Badge & Safety Disclaimer -->
+          <div class="top-meta-center">
+            <div class="trust-badge" aria-label="Free for individuals">
+              <span class="badge-dot" aria-hidden="true"></span>
+              <span data-i18n="freeTag">Free for Individuals</span>
             </div>
 
-            <div class="swap-row">
-              <button class="swap-btn" id="swap-btn" aria-label="Swap origin and destination" data-i18n="swap">⇅ Swap</button>
+            <div class="safety-disclaimer" role="note">
+              <span class="disclaimer-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <span data-i18n="disclaimer">Condition scores reflect community-verified reports and public data—not a guarantee of safety.</span>
             </div>
+          </div>
 
-            <div class="input-group">
-              <label for="dest-select" class="input-label" data-i18n="destination">Destination</label>
-              <select id="dest-select" class="input-select" aria-label="Select destination">
-                <!-- Populated by JS -->
-              </select>
-              <input type="text" id="dest-custom" class="input-text" placeholder="Enter custom address…" hidden aria-hidden="true" />
-            </div>
+          <!-- ── FULL-WIDTH CENTERED ROUTE PLANNER COMMAND DECK ── -->
+          <section class="planner-deck" aria-label="Route planning controls">
 
-            <!-- Travel Mode -->
-            <div class="travel-mode-group" role="group" aria-label="Travel mode">
-              <button class="mode-pill active" data-mode="walking" aria-pressed="true">🚶 Walking</button>
-              <button class="mode-pill" data-mode="transit" aria-pressed="false">🚌 Transit</button>
-              <button class="mode-pill" data-mode="driving" aria-pressed="false">🚗 Driving</button>
-            </div>
+            <!-- Row 1: Primary Trip Inputs -->
+            <div class="planner-row-1">
+              <div class="input-group planner-field-grow">
+                <label for="origin-select" class="input-label" data-i18n="origin">Starting Point</label>
+                <select id="origin-select" class="input-select" aria-label="Select origin"></select>
+                <input type="text" id="origin-custom" class="input-text" placeholder="Enter custom address…" hidden aria-hidden="true" />
+              </div>
 
-            <!-- Day/Night Toggle -->
-            <div class="day-night-toggle" role="group" aria-label="Time of day">
-              <button class="day-night-btn active" id="day-btn" aria-pressed="true">
-                ☀️ <span data-i18n="dayMode">Day</span> <span class="time-label">2:00 PM</span>
-              </button>
-              <button class="day-night-btn" id="night-btn" aria-pressed="false">
-                🌙 <span data-i18n="nightMode">Night</span> <span class="time-label">9:30 PM</span>
-              </button>
-            </div>
+              <div class="swap-cell">
+                <button class="swap-btn" id="swap-btn" aria-label="Swap origin and destination" title="Swap origin and destination">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>
+                </button>
+              </div>
 
-            <!-- Preference Chips -->
-            <div class="prefs-section">
-              <div class="prefs-label">Route Preferences</div>
-              <div class="prefs-chips" role="group" aria-label="Route preference filters">
-                <button class="pref-chip" data-pref="wellLit" aria-pressed="false" data-i18n="wellLit">💡 Well-Lit Streets</button>
-                <button class="pref-chip" data-pref="activePublic" aria-pressed="false" data-i18n="activePublic">🏪 Active Public Areas</button>
-                <button class="pref-chip" data-pref="accessibleTransport" aria-pressed="false" data-i18n="accessibleTransport">🚇 Accessible Transport</button>
-                <button class="pref-chip" data-pref="stepFree" aria-pressed="false" data-i18n="stepFreeFilter">♿ Step-Free Footpaths</button>
-                <button class="pref-chip" data-pref="helpPoints" aria-pressed="false" data-i18n="helpPoints">🏥 Near Verified Help Points</button>
+              <div class="input-group planner-field-grow">
+                <label for="dest-select" class="input-label" data-i18n="destination">Destination</label>
+                <select id="dest-select" class="input-select" aria-label="Select destination"></select>
+                <input type="text" id="dest-custom" class="input-text" placeholder="Enter custom address…" hidden aria-hidden="true" />
+              </div>
+
+              <div class="input-group planner-via-field">
+                <label for="via-select" class="input-label" data-i18n="viaStopover">Via / Stopover</label>
+                <select id="via-select" class="input-select" aria-label="Select optional via stopover"></select>
+              </div>
+
+              <div class="compare-cell">
+                <button class="btn-primary btn-blue planner-compare-btn" id="compare-routes-btn" aria-label="Compare routes">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span data-i18n="compareRoutes">Compare Routes</span>
+                </button>
               </div>
             </div>
 
-            <!-- Compare Routes Button -->
-            <button class="btn-primary btn-blue" id="compare-routes-btn" aria-label="Compare routes" data-i18n="compareRoutes">
-              🔍 Compare Routes
-            </button>
-
-          </aside>
-
-          <!-- CENTER/RIGHT PANEL: Routes + Map -->
-          <div class="routes-map-panel">
-
-            <!-- Route Cards -->
-            <div class="routes-container" id="routes-container" aria-live="polite" aria-label="Route options">
-              <!-- Populated by JS -->
-              <div class="routes-placeholder">
-                <div class="placeholder-icon" aria-hidden="true">🗺</div>
-                <p>Select origin &amp; destination, then click <strong>Compare Routes</strong></p>
-              </div>
-            </div>
-
-            <!-- Map Workspace -->
-            <div class="map-workspace" id="map-workspace">
-              <div class="map-container" id="map-container">
-                <iframe
-                  id="map-iframe"
-                  class="map-iframe"
-                  src="about:blank"
-                  allowfullscreen
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  title="Google Maps route preview"
-                  aria-label="Google Maps route preview"
-                ></iframe>
-                <div class="map-placeholder" id="map-placeholder">
-                  <div class="map-ph-icon" aria-hidden="true">🗺</div>
-                  <p>Map preview will appear here after comparing routes</p>
+            <!-- Row 2: Mode & Time Context Side by Side -->
+            <div class="planner-row-2">
+              <div class="context-block">
+                <span class="context-label">Travel Mode</span>
+                <div class="travel-mode-group" role="group" aria-label="Travel mode">
+                  <button class="mode-pill active" data-mode="walking" aria-pressed="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4" r="1.5"/><path d="M13 7l-2 5 3 3-1 6"/><path d="M9 11l2-4 3 1 2 3"/></svg>
+                    <span data-i18n="walkingMode">Walking</span>
+                  </button>
+                  <button class="mode-pill" data-mode="transit" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 21l2-4"/><path d="M16 21l-2-4"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/></svg>
+                    <span data-i18n="transitMode">Metro / Bus</span>
+                  </button>
+                  <button class="mode-pill" data-mode="auto" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17H3v-5l2-5h12l2 5v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></svg>
+                    <span data-i18n="autoMode">Auto / Cab</span>
+                  </button>
+                  <button class="mode-pill" data-mode="driving" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 16H9m10 0h3v-3.15a1 1 0 0 0-.84-.99L16 11l-2.7-3.6a1 1 0 0 0-.8-.4H5.24a2 2 0 0 0-1.8 1.1l-.8 1.63A6 6 0 0 0 2 12.42V16h2"/><circle cx="6.5" cy="16.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg>
+                    <span data-i18n="drivingMode">Driving</span>
+                  </button>
                 </div>
               </div>
-              <div class="map-key-badge" id="map-key-badge" hidden>
-                <span>Google Maps Free Preview • <button class="inline-link" id="add-key-inline-btn">Add Embed API Key</button> for Waypoint Preview</span>
-                <button class="badge-dismiss" id="badge-dismiss-btn" aria-label="Dismiss">✕</button>
+
+              <div class="context-block">
+                <span class="context-label">Time of Day</span>
+                <div class="day-night-toggle" role="group" aria-label="Time of day">
+                  <button class="day-night-btn" data-time="morning" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="M2 18h20"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="m19.07 4.93-2.83 2.83"/></svg>
+                    <span class="dn-text"><span data-i18n="morningMode">Morning</span> <span class="time-label">8:00 AM</span></span>
+                  </button>
+                  <button class="day-night-btn active" data-time="day" id="day-btn" aria-pressed="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                    <span class="dn-text"><span data-i18n="dayMode">Day</span> <span class="time-label">2:00 PM</span></span>
+                  </button>
+                  <button class="day-night-btn" data-time="evening" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>
+                    <span class="dn-text"><span data-i18n="eveningMode">Evening</span> <span class="time-label">7:00 PM</span></span>
+                  </button>
+                  <button class="day-night-btn" data-time="night" id="night-btn" aria-pressed="false">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <span class="dn-text"><span data-i18n="nightMode">Late Night</span> <span class="time-label">10:30 PM</span></span>
+                  </button>
+                </div>
               </div>
             </div>
 
-          </div>
-        </div>
-
-        <!-- ── JOURNEY SIMULATOR (shown on Start Journey) ──── -->
-        <div class="journey-simulator" id="journey-simulator" hidden aria-live="assertive">
-          <div class="sim-header">
-            <div class="sim-title-row">
-              <h2 class="sim-title" id="sim-route-title">Live Journey Companion</h2>
-              <button class="sim-close-btn" id="sim-close-btn" aria-label="Close journey simulator">✕</button>
-            </div>
-            <div class="sim-score-row">
-              <span class="sim-score-label" data-i18n="routeScore">Route Condition Score</span>
-              <span class="sim-score-value" id="sim-score-value">—</span>
-              <span class="sim-score-desc" id="sim-score-desc"></span>
-            </div>
-          </div>
-
-          <div class="sim-body">
-            <!-- Progress -->
-            <div class="sim-progress-wrap">
-              <div class="sim-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-                <div class="sim-progress-fill" id="sim-progress-fill" style="width:0%"></div>
+            <!-- Row 3: 10 Expanded Route Preferences -->
+            <div class="prefs-section">
+              <div class="prefs-header-row">
+                <span class="prefs-label">Route Preferences &amp; Condition Priorities</span>
+                <span class="prefs-sub">Select priorities to recalculate 0–100 condition scores live</span>
               </div>
-              <div class="sim-eta-row">
-                <span class="sim-eta-label">ETA</span>
-                <span class="sim-eta-value" id="sim-eta-value">—</span>
+              <div class="prefs-chips" role="group" aria-label="Route preference filters">
+                <button class="pref-chip" data-pref="wellLit" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                  <span data-i18n="wellLit">Well-Lit Streets</span>
+                </button>
+                <button class="pref-chip" data-pref="activePublic" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <span data-i18n="activePublic">Active Public Areas</span>
+                </button>
+                <button class="pref-chip" data-pref="accessibleTransport" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 21l2-4"/><path d="M16 21l-2-4"/></svg>
+                  <span data-i18n="accessibleTransport">Accessible Transport</span>
+                </button>
+                <button class="pref-chip" data-pref="stepFree" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><path d="M12 8v5l4 2v4"/><path d="M9 11h5"/><circle cx="10" cy="17" r="4"/></svg>
+                  <span data-i18n="stepFreeFilter">Step-Free Footpaths</span>
+                </button>
+                <button class="pref-chip" data-pref="helpPoints" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v6"/><path d="M9 11h6"/></svg>
+                  <span data-i18n="helpPoints">Near Verified Help Points</span>
+                </button>
+                <button class="pref-chip" data-pref="avoidIsolated" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span data-i18n="avoidIsolated">Avoid Isolated Stretches</span>
+                </button>
+                <button class="pref-chip" data-pref="openShops24x7" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M2 7h20v3a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0V7z"/></svg>
+                  <span data-i18n="openShops24x7">24/7 Open Shops &amp; Pharmacies</span>
+                </button>
+                <button class="pref-chip" data-pref="cctvPatrolled" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/></svg>
+                  <span data-i18n="cctvPatrolled">CCTV / Patrolled Corridors</span>
+                </button>
+                <button class="pref-chip" data-pref="womenFriendlyStops" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="3"/><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8z"/></svg>
+                  <span data-i18n="womenFriendlyStops">Women-Friendly Transit Stops</span>
+                </button>
+                <button class="pref-chip" data-pref="mainArterial" aria-pressed="false">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19L8 5"/><path d="M16 5l4 14"/><path d="M12 5v2"/><path d="M12 11v2"/><path d="M12 17v2"/></svg>
+                  <span data-i18n="mainArterial">Main Arterial Roads Only</span>
+                </button>
               </div>
             </div>
 
-            <!-- Checkpoint -->
-            <div class="sim-checkpoint" id="sim-checkpoint">
-              <div class="checkpoint-icon" id="checkpoint-icon" aria-hidden="true">🚶‍♀️</div>
-              <div class="checkpoint-info">
-                <div class="checkpoint-label" id="checkpoint-label">Preparing…</div>
-                <div class="checkpoint-note" id="checkpoint-note"></div>
+          </section>
+
+          <!-- ── SIDE-BY-SIDE ROUTE CARDS (42%) + MAP & SIMULATOR (58%) ── -->
+          <div class="commuter-layout">
+            <!-- LEFT COLUMN: Scored Route Cards -->
+            <div class="routes-column">
+              <div class="routes-container" id="routes-container" aria-live="polite" aria-label="Route options">
+                <div class="routes-placeholder">
+                  <p>Select origin &amp; destination, then click <strong>Compare Routes</strong></p>
+                </div>
               </div>
             </div>
 
-            <!-- Sim Controls -->
-            <div class="sim-controls" role="group" aria-label="Journey simulation controls">
-              <button class="btn-sm btn-blue" id="sim-play-btn">▶ Play</button>
-              <button class="btn-sm btn-outline" id="sim-pause-btn">⏸ Pause</button>
-              <button class="btn-sm btn-outline" id="sim-next-btn">⏭ Next</button>
-              <button class="btn-sm btn-outline" id="sim-reset-btn">↺ Reset</button>
-              <button class="btn-sm btn-green-light" id="sim-read-btn">🔊 Read Aloud</button>
-              <label class="speed-toggle">
-                <input type="checkbox" id="sim-demo-mode" aria-label="15s Judge Demo Mode" />
-                <span>⚡ 15s Judge Demo</span>
-              </label>
-            </div>
-
-            <!-- Check-in Timer -->
-            <div class="checkin-panel">
-              <div class="checkin-header">
-                <span class="checkin-title">🔔 Silent Safety Check-In</span>
-                <span class="checkin-timer" id="checkin-timer" aria-live="polite">25:00</span>
-              </div>
-              <div class="checkin-controls">
-                <button class="btn-primary btn-green" id="checkin-btn" data-i18n="checkIn">✅ I'm Okay — Check In</button>
-                <button class="btn-sm btn-outline" id="checkin-reset-btn">Reset Timer</button>
-              </div>
-              <div class="checkin-missed" id="checkin-missed" hidden>
-                <div class="escalation-card">
-                  <span class="esc-icon">📱</span>
-                  <div>
-                    <strong>Simulated Alert Sent</strong>
-                    <p>Your trusted contact has been notified: "SafeRoute check-in missed. Last corridor: <span id="esc-corridor">—</span>. Please check in."</p>
+            <!-- RIGHT COLUMN: Embedded Google Map + Live Journey Simulator -->
+            <div class="map-sim-column">
+              <div class="map-workspace" id="map-workspace">
+                <div class="map-container" id="map-container">
+                  <iframe
+                    id="map-iframe"
+                    class="map-iframe"
+                    src="about:blank"
+                    allowfullscreen
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Google Maps route preview"
+                    aria-label="Google Maps route preview"
+                  ></iframe>
+                  <div class="map-placeholder" id="map-placeholder">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                    <p>Map preview will appear here after comparing routes</p>
                   </div>
                 </div>
+                <div class="map-key-badge" id="map-key-badge" hidden>
+                  <span>Google Maps Free Preview • <button class="inline-link" id="add-key-inline-btn">Add Embed API Key</button> for Waypoint Preview</span>
+                  <button class="badge-dismiss" id="badge-dismiss-btn" aria-label="Dismiss">✕</button>
+                </div>
+              </div>
+
+              <!-- JOURNEY SIMULATOR (shown on Start Journey) -->
+              <div class="journey-simulator" id="journey-simulator" hidden aria-live="assertive">
+                <div class="sim-header">
+                  <div class="sim-title-row">
+                    <h2 class="sim-title" id="sim-route-title">Live Journey Companion</h2>
+                    <button class="sim-close-btn" id="sim-close-btn" aria-label="Close journey simulator">✕</button>
+                  </div>
+                  <div class="sim-score-row">
+                    <span class="sim-score-label" data-i18n="routeScore">Route Condition Score</span>
+                    <span class="sim-score-value" id="sim-score-value">—</span>
+                    <span class="sim-score-desc" id="sim-score-desc"></span>
+                  </div>
+                </div>
+
+                <div class="sim-body">
+                  <!-- Progress -->
+                  <div class="sim-progress-wrap">
+                    <div class="sim-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <div class="sim-progress-fill" id="sim-progress-fill" style="width:0%"></div>
+                    </div>
+                    <div class="sim-eta-row">
+                      <span class="sim-eta-label">ETA</span>
+                      <span class="sim-eta-value" id="sim-eta-value">—</span>
+                    </div>
+                  </div>
+
+                  <!-- Checkpoint -->
+                  <div class="sim-checkpoint" id="sim-checkpoint">
+                    <div class="checkpoint-icon" id="checkpoint-icon" aria-hidden="true"></div>
+                    <div class="checkpoint-info">
+                      <div class="checkpoint-label" id="checkpoint-label">Preparing…</div>
+                      <div class="checkpoint-note" id="checkpoint-note"></div>
+                    </div>
+                  </div>
+
+                  <!-- Sim Controls -->
+                  <div class="sim-controls" role="group" aria-label="Journey simulation controls">
+                    <button class="btn-sm btn-blue" id="sim-play-btn">Play</button>
+                    <button class="btn-sm btn-outline" id="sim-pause-btn">Pause</button>
+                    <button class="btn-sm btn-outline" id="sim-next-btn">Next</button>
+                    <button class="btn-sm btn-outline" id="sim-reset-btn">Reset</button>
+                    <button class="btn-sm btn-green-light" id="sim-read-btn">Read Aloud</button>
+                    <label class="speed-toggle">
+                      <input type="checkbox" id="sim-demo-mode" aria-label="15s Judge Demo Mode" />
+                      <span>15s Judge Demo</span>
+                    </label>
+                  </div>
+
+                  <!-- Check-in Timer -->
+                  <div class="checkin-panel">
+                    <div class="checkin-header">
+                      <span class="checkin-title">Silent Safety Check-In</span>
+                      <span class="checkin-timer" id="checkin-timer" aria-live="polite">25:00</span>
+                    </div>
+                    <div class="checkin-controls">
+                      <button class="btn-primary btn-green" id="checkin-btn"><span data-i18n="checkIn">I'm Okay — Check In</span></button>
+                      <button class="btn-sm btn-outline" id="checkin-reset-btn">Reset Timer</button>
+                    </div>
+                    <div class="checkin-missed" id="checkin-missed" hidden>
+                      <div class="escalation-card">
+                        <div>
+                          <strong>Simulated Alert Sent</strong>
+                          <p>Your trusted contact has been notified: "SafeRoute check-in missed. Last corridor: <span id="esc-corridor">—</span>. Please check in."</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Trusted Contact Sharing -->
+                  <details class="trust-share-panel">
+                    <summary class="trust-share-summary">Share Trip with Trusted Contact</summary>
+                    <div class="trust-share-body">
+                      <label class="ts-label" for="trust-contact-select">Select Contact</label>
+                      <select class="input-select" id="trust-contact-select">
+                        <option value="sister">Sister</option>
+                        <option value="roommate">Roommate</option>
+                        <option value="parent">Parent</option>
+                        <option value="buddy">Campus Buddy</option>
+                      </select>
+                      <label class="ts-label consent-label">
+                        <input type="checkbox" id="trust-consent" aria-required="true" />
+                        Share my selected corridor and check-in status only for this trip
+                      </label>
+                      <label class="ts-label" for="trust-expiry-select">Auto-Expiry</label>
+                      <select class="input-select" id="trust-expiry-select">
+                        <option value="30">30 Minutes</option>
+                        <option value="60">1 Hour</option>
+                        <option value="0">Until Arrival</option>
+                      </select>
+                      <div class="trust-link-row">
+                        <input type="text" class="input-text share-link-input" id="trust-link-input" readonly value="https://saferoute.app/share/live/abc123xyz" aria-label="Share link" />
+                        <button class="btn-sm btn-blue" id="copy-link-btn">Copy</button>
+                      </div>
+                      <button class="btn-sm btn-outline revoke-btn" id="revoke-btn">Revoke Access Immediately</button>
+                    </div>
+                  </details>
+
+                  <!-- Quick Incident Logger -->
+                  <details class="incident-log-panel">
+                    <summary class="incident-log-summary">Quick Incident Note (Private)</summary>
+                    <div class="incident-log-body">
+                      <textarea class="input-text incident-textarea" id="journey-incident-note" placeholder="Discreet note — saved locally only…" rows="3" aria-label="Private incident note"></textarea>
+                      <div class="incident-controls">
+                        <select class="input-select retention-select" id="journey-retention-select" aria-label="Auto-delete after">
+                          <option value="1">Auto-delete in 24 Hours</option>
+                          <option value="7">Auto-delete in 7 Days</option>
+                          <option value="30">Auto-delete in 30 Days</option>
+                          <option value="0">Keep Until Manual Delete</option>
+                        </select>
+                        <button class="btn-sm btn-green" id="save-journey-note-btn">Save Note</button>
+                      </div>
+                      <button class="btn-sm btn-outline pocket-card-btn" id="pocket-card-btn">View Offline Pocket Card</button>
+                    </div>
+                  </details>
+
+                  <!-- Navigate CTA -->
+                  <button class="btn-primary btn-blue btn-nav-cta" id="navigate-live-btn">
+                    <span data-i18n="navigateLive">Navigate Live in Google Maps</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── COMMUNITY / SAKHICARE TABS (Zero Emojis + Bento Redesign) ── -->
+          <section class="community-section" aria-label="Community and support resources">
+            <div class="community-tabs" role="tablist" aria-label="Community resources">
+              <button class="comm-tab active" role="tab" aria-selected="true" aria-controls="tab-reports" id="ctab-reports">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span data-i18n="reportTab">Community Reports</span>
+              </button>
+              <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-clinics" id="ctab-clinics">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v6"/><path d="M9 11h6"/></svg>
+                <span data-i18n="clinicsTab">Verified Clinics &amp; Help</span>
+              </button>
+              <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-skilling" id="ctab-skilling">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span data-i18n="skillingTab">Skilling &amp; Work Hubs</span>
+              </button>
+              <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-vault" id="ctab-vault">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span data-i18n="vaultTab">Incident Vault</span>
+              </button>
+            </div>
+
+            <!-- Tab 1: Community Reports (Editorial Warm-Alabaster Bento Grid) -->
+            <div class="comm-panel reports-surface" id="tab-reports" role="tabpanel" aria-labelledby="ctab-reports">
+              <div class="reports-top-header">
+                <div>
+                  <h2 class="comm-panel-title editorial-title">Community-Verified Reports</h2>
+                  <p class="reports-subtitle">Live corridor hazard logs with automatic expiry decay and community corroboration</p>
+                </div>
+                <button class="btn-primary btn-blue" id="add-report-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span data-i18n="reportConditionBtn">Report Condition</span>
+                </button>
+              </div>
+
+              <!-- Interactive Filter, Search, Sort Toolbar -->
+              <div class="reports-toolbar">
+                <div class="report-filter-pills" role="group" aria-label="Filter reports by category">
+                  <button class="rfilter-pill active" data-cat="all" aria-pressed="true">All</button>
+                  <button class="rfilter-pill" data-cat="Broken Streetlight" aria-pressed="false">Streetlights</button>
+                  <button class="rfilter-pill" data-cat="Harassment Hotspot" aria-pressed="false">Harassment</button>
+                  <button class="rfilter-pill" data-cat="Broken Footpath" aria-pressed="false">Footpaths</button>
+                  <button class="rfilter-pill" data-cat="Inaccessible Transit" aria-pressed="false">Transit</button>
+                  <button class="rfilter-pill" data-cat="Isolated Stretch" aria-pressed="false">Isolated</button>
+                </div>
+
+                <div class="reports-search-sort">
+                  <div class="search-input-wrap">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <input type="search" id="reports-search" class="toolbar-search" placeholder="Search corridor or note…" aria-label="Search community reports" />
+                  </div>
+                  <select id="reports-sort" class="toolbar-sort" aria-label="Sort community reports">
+                    <option value="confirmed">Most Confirmed</option>
+                    <option value="severity">Highest Severity</option>
+                    <option value="expiring">Expiring Soon</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="reports-list reports-bento-grid" id="reports-list" aria-live="polite" aria-label="Community reports">
+                <!-- Populated by JS -->
               </div>
             </div>
 
-            <!-- Trusted Contact Sharing -->
-            <details class="trust-share-panel">
-              <summary class="trust-share-summary">👥 Share Trip with Trusted Contact</summary>
-              <div class="trust-share-body">
-                <label class="ts-label">Select Contact</label>
-                <select class="input-select" id="trust-contact-select">
-                  <option value="sister">Sister</option>
-                  <option value="roommate">Roommate</option>
-                  <option value="parent">Parent</option>
-                  <option value="buddy">Campus Buddy</option>
-                </select>
-                <label class="ts-label consent-label">
-                  <input type="checkbox" id="trust-consent" aria-required="true" />
-                  Share my selected corridor and check-in status only for this trip
-                </label>
-                <label class="ts-label">Auto-Expiry</label>
-                <select class="input-select" id="trust-expiry-select">
-                  <option value="30">30 Minutes</option>
-                  <option value="60">1 Hour</option>
-                  <option value="0">Until Arrival</option>
-                </select>
-                <div class="trust-link-row">
-                  <input type="text" class="input-text share-link-input" id="trust-link-input" readonly value="https://saferoute.app/share/live/abc123xyz" aria-label="Share link" />
-                  <button class="btn-sm btn-blue" id="copy-link-btn">📋 Copy</button>
-                </div>
-                <button class="btn-sm btn-outline revoke-btn" id="revoke-btn">🚫 Revoke Access Immediately</button>
+            <!-- Tab 2: Verified Clinics -->
+            <div class="comm-panel" id="tab-clinics" role="tabpanel" aria-labelledby="ctab-clinics" hidden>
+              <div class="comm-panel-header">
+                <h2 class="comm-panel-title editorial-title">Verified Clinics &amp; Help Points</h2>
+                <span class="verified-note">Verified via official government and NGO directories</span>
               </div>
-            </details>
+              <div class="clinics-list" id="clinics-list"></div>
+            </div>
 
-            <!-- Quick Incident Logger -->
-            <details class="incident-log-panel">
-              <summary class="incident-log-summary">📝 Quick Incident Note (Private)</summary>
-              <div class="incident-log-body">
-                <textarea class="input-text incident-textarea" id="journey-incident-note" placeholder="Discreet note — saved locally only…" rows="3" aria-label="Private incident note"></textarea>
-                <div class="incident-controls">
-                  <select class="input-select retention-select" id="journey-retention-select" aria-label="Auto-delete after">
-                    <option value="1">Auto-delete in 24 Hours</option>
-                    <option value="7">Auto-delete in 7 Days</option>
-                    <option value="30">Auto-delete in 30 Days</option>
-                    <option value="0">Keep Until Manual Delete</option>
-                  </select>
-                  <button class="btn-sm btn-green" id="save-journey-note-btn">Save Note</button>
-                </div>
-                <button class="btn-sm btn-outline pocket-card-btn" id="pocket-card-btn">📄 View Offline Pocket Card</button>
+            <!-- Tab 3: Skilling Hubs -->
+            <div class="comm-panel" id="tab-skilling" role="tabpanel" aria-labelledby="ctab-skilling" hidden>
+              <div class="comm-panel-header">
+                <h2 class="comm-panel-title editorial-title">Commute-Scored Skilling &amp; Work Hubs</h2>
+                <span class="verified-note">Day &amp; Night Condition Scores shown for each hub</span>
               </div>
-            </details>
+              <div class="skilling-list" id="skilling-list"></div>
+            </div>
 
-            <!-- Navigate CTA -->
-            <button class="btn-primary btn-blue btn-nav-cta" id="navigate-live-btn" data-i18n="navigateLive">
-              🧭 Navigate Live in Google Maps ↗️
-            </button>
-          </div>
+            <!-- Tab 4: Incident Vault -->
+            <div class="comm-panel" id="tab-vault" role="tabpanel" aria-labelledby="ctab-vault" hidden>
+              <div class="comm-panel-header">
+                <h2 class="comm-panel-title editorial-title">Discreet Incident Documentation Vault</h2>
+                <span class="verified-note">Stored locally on your device only. Never uploaded.</span>
+              </div>
+              <div class="vault-controls">
+                <div class="vault-add-row">
+                  <textarea class="input-text vault-textarea" id="vault-note-input" rows="3" placeholder="Log a private incident note…" aria-label="Incident note"></textarea>
+                  <div class="vault-meta-row">
+                    <select class="input-select" id="vault-retention-select" aria-label="Auto-delete after">
+                      <option value="1">Auto-delete in 24 Hours</option>
+                      <option value="7">Auto-delete in 7 Days</option>
+                      <option value="30">Auto-delete in 30 Days</option>
+                      <option value="0">Keep Until Manual Delete</option>
+                    </select>
+                    <button class="btn-primary btn-green" id="vault-save-btn">Save Privately</button>
+                  </div>
+                </div>
+                <div class="vault-pii-note">Zero PII: Never uploaded. Auto-deleted per your setting. Full user control.</div>
+              </div>
+              <div class="vault-list" id="vault-list" aria-live="polite"></div>
+              <button class="btn-primary btn-wipe" id="vault-wipe-btn"><span data-i18n="wipeAll">Wipe All Local Records Now</span></button>
+            </div>
+          </section>
+
         </div>
-
-        <!-- ── COMMUNITY / SAKHICARE TABS ─────────────────── -->
-        <section class="community-section" aria-label="Community and support resources">
-          <div class="community-tabs" role="tablist" aria-label="Community resources">
-            <button class="comm-tab active" role="tab" aria-selected="true" aria-controls="tab-reports" id="ctab-reports" data-i18n="reportTab">📋 Community Reports</button>
-            <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-clinics" id="ctab-clinics" data-i18n="clinicsTab">🏥 Verified Clinics &amp; Help</button>
-            <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-skilling" id="ctab-skilling" data-i18n="skillingTab">🎓 Skilling &amp; Work Hubs</button>
-            <button class="comm-tab" role="tab" aria-selected="false" aria-controls="tab-vault" id="ctab-vault" data-i18n="vaultTab">🔒 Incident Vault</button>
-          </div>
-
-          <!-- Tab 1: Community Reports -->
-          <div class="comm-panel" id="tab-reports" role="tabpanel" aria-labelledby="ctab-reports">
-            <div class="comm-panel-header">
-              <h2 class="comm-panel-title">Community-Verified Reports</h2>
-              <button class="btn-primary btn-blue" id="add-report-btn" data-i18n="submitReport">+ Report Street Condition</button>
-            </div>
-            <div class="reports-list" id="reports-list" aria-live="polite" aria-label="Community reports">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Tab 2: Verified Clinics -->
-          <div class="comm-panel" id="tab-clinics" role="tabpanel" aria-labelledby="ctab-clinics" hidden>
-            <div class="comm-panel-header">
-              <h2 class="comm-panel-title">Verified Clinics &amp; Help Points</h2>
-              <span class="verified-note">Verified via official government and NGO directories</span>
-            </div>
-            <div class="clinics-list" id="clinics-list">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Tab 3: Skilling Hubs -->
-          <div class="comm-panel" id="tab-skilling" role="tabpanel" aria-labelledby="ctab-skilling" hidden>
-            <div class="comm-panel-header">
-              <h2 class="comm-panel-title">Commute-Scored Skilling &amp; Work Hubs</h2>
-              <span class="verified-note">Day &amp; Night Condition Scores shown for each hub</span>
-            </div>
-            <div class="skilling-list" id="skilling-list">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Tab 4: Incident Vault -->
-          <div class="comm-panel" id="tab-vault" role="tabpanel" aria-labelledby="ctab-vault" hidden>
-            <div class="comm-panel-header">
-              <h2 class="comm-panel-title">🔒 Discreet Incident Documentation Vault</h2>
-              <span class="verified-note">Stored locally on your device only. Never uploaded.</span>
-            </div>
-            <div class="vault-controls">
-              <div class="vault-add-row">
-                <textarea class="input-text vault-textarea" id="vault-note-input" rows="3" placeholder="Log a private incident note…" aria-label="Incident note"></textarea>
-                <div class="vault-meta-row">
-                  <select class="input-select" id="vault-retention-select" aria-label="Auto-delete after">
-                    <option value="1">Auto-delete in 24 Hours</option>
-                    <option value="7">Auto-delete in 7 Days</option>
-                    <option value="30">Auto-delete in 30 Days</option>
-                    <option value="0">Keep Until Manual Delete</option>
-                  </select>
-                  <button class="btn-primary btn-green" id="vault-save-btn">Save Privately</button>
-                </div>
-              </div>
-              <div class="vault-pii-note">🔐 Zero PII: Never uploaded. Auto-deleted per your setting. Full user control.</div>
-            </div>
-            <div class="vault-list" id="vault-list" aria-live="polite">
-              <!-- Populated by JS -->
-            </div>
-            <button class="btn-primary btn-wipe" id="vault-wipe-btn" data-i18n="wipeAll">🗑 Wipe All Local Records Now</button>
-          </div>
-        </section>
-
       </section>
 
       <!-- ═══════════════════════════════════════════════════
            INSTITUTIONAL DASHBOARD VIEW
       ═══════════════════════════════════════════════════ -->
       <section id="view-dashboard" class="view-section" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
-
-        <!-- Dashboard Header -->
-        <div class="dash-header">
-          <div class="dash-title-row">
-            <h1 class="dash-title" data-i18n="saasTag">Institutional SaaS Partner Portal</h1>
-            <span class="saas-badge">Institutional SaaS Tier • Subsidizes 100% Free Commuter Access</span>
-          </div>
-          <!-- Partner Switcher -->
-          <div class="partner-switcher" role="group" aria-label="Partner filter">
-            <button class="partner-btn active" data-partner="all">All Partners</button>
-            <button class="partner-btn" data-partner="campus">🎓 Campuses (SPPU)</button>
-            <button class="partner-btn" data-partner="employer">💼 Employers (IT Parks)</button>
-            <button class="partner-btn" data-partner="civic">🏛 Civic Bodies (PMC)</button>
-            <button class="partner-btn" data-partner="transport">🚌 Transport (Metro/PMPML)</button>
-          </div>
-        </div>
-
-        <!-- KPI Cards -->
-        <div class="kpi-grid" aria-label="Key performance indicators">
-          <div class="kpi-card">
-            <div class="kpi-icon" aria-hidden="true">✅</div>
-            <div class="kpi-value" id="kpi-resolved" aria-live="polite">18</div>
-            <div class="kpi-label">Verified Reports Resolved</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon" aria-hidden="true">⏱</div>
-            <div class="kpi-value" id="kpi-time">3.8 days</div>
-            <div class="kpi-label">Average Time to Action</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon" aria-hidden="true">🔥</div>
-            <div class="kpi-value" id="kpi-hotspots" aria-live="polite">4</div>
-            <div class="kpi-label">Repeat Hazard Hotspots Addressed</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon" aria-hidden="true">📈</div>
-            <div class="kpi-value" id="kpi-confidence" aria-live="polite">76%</div>
-            <div class="kpi-label">Commuter Confidence Index</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-icon" aria-hidden="true">🤝</div>
-            <div class="kpi-value" id="kpi-referrals">93</div>
-            <div class="kpi-label">Verified Support Referrals Accessed</div>
-          </div>
-        </div>
-
-        <div class="dash-grid">
-          <!-- Ticket Queue -->
-          <div class="dash-card">
-            <h2 class="dash-card-title">🗂 Infrastructure Cluster Queue</h2>
-            <p class="dash-card-desc">Clustered by corridor + hazard type. Marking Fixed removes the hazard penalty from commuter routes.</p>
-            <div class="tickets-list" id="tickets-list" aria-live="polite">
-              <!-- Populated by JS -->
+        <div class="commuter-shell">
+          <div class="dash-header">
+            <div class="dash-title-row">
+              <h1 class="dash-title" data-i18n="saasTag">Institutional SaaS Partner Portal</h1>
+              <span class="saas-badge">Institutional SaaS Tier • Subsidizes 100% Free Commuter Access</span>
+            </div>
+            <div class="partner-switcher" role="group" aria-label="Partner filter">
+              <button class="partner-btn active" data-partner="all">All Partners</button>
+              <button class="partner-btn" data-partner="campus">Campuses (SPPU)</button>
+              <button class="partner-btn" data-partner="employer">Employers (IT Parks)</button>
+              <button class="partner-btn" data-partner="civic">Civic Bodies (PMC)</button>
+              <button class="partner-btn" data-partner="transport">Transport (Metro/PMPML)</button>
             </div>
           </div>
 
-          <!-- Moderation Queue -->
-          <div class="dash-card">
-            <h2 class="dash-card-title">🛡 Community Moderation Queue</h2>
-            <p class="dash-card-desc">Approve to activate on commuter map. Dismiss to prevent spam.</p>
-            <div class="moderation-list" id="moderation-list" aria-live="polite">
-              <!-- Populated by JS -->
+          <div class="kpi-grid" aria-label="Key performance indicators">
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-resolved" aria-live="polite">18</div>
+              <div class="kpi-label">Verified Reports Resolved</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-time">3.8 days</div>
+              <div class="kpi-label">Average Time to Action</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-hotspots" aria-live="polite">4</div>
+              <div class="kpi-label">Repeat Hazard Hotspots Addressed</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-confidence" aria-live="polite">76%</div>
+              <div class="kpi-label">Commuter Confidence Index</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpi-referrals">93</div>
+              <div class="kpi-label">Verified Support Referrals Accessed</div>
             </div>
           </div>
-        </div>
 
-        <!-- Corridor Readiness Chart -->
-        <div class="dash-card chart-card">
-          <h2 class="dash-card-title">📊 Corridor Infrastructure Readiness</h2>
-          <div class="chart-legend">
-            <span class="legend-dot" style="background:#0071E3"></span> Lighting
-            <span class="legend-dot" style="background:#16A34A"></span> Footpath
-            <span class="legend-dot" style="background:#D97757"></span> Transit Stops
+          <div class="dash-grid">
+            <div class="dash-card">
+              <h2 class="dash-card-title">Infrastructure Cluster Queue</h2>
+              <p class="dash-card-desc">Clustered by corridor + hazard type. Marking Fixed removes the hazard penalty from commuter routes.</p>
+              <div class="tickets-list" id="tickets-list" aria-live="polite"></div>
+            </div>
+
+            <div class="dash-card">
+              <h2 class="dash-card-title">Community Moderation Queue</h2>
+              <p class="dash-card-desc">Approve to activate on commuter map. Dismiss to prevent spam.</p>
+              <div class="moderation-list" id="moderation-list" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="chart-container" id="chart-container" role="img" aria-label="Corridor infrastructure readiness chart">
-            <!-- SVG rendered by JS -->
+
+          <div class="dash-card chart-card">
+            <h2 class="dash-card-title">Corridor Infrastructure Readiness</h2>
+            <div class="chart-legend">
+              <span><span class="legend-dot" style="background:#0071E3"></span>Lighting</span>
+              <span><span class="legend-dot" style="background:#16A34A"></span>Footpath</span>
+              <span><span class="legend-dot" style="background:#D97757"></span>Transit Stops</span>
+            </div>
+            <div class="chart-container" id="chart-container" role="img" aria-label="Corridor infrastructure readiness chart"></div>
           </div>
         </div>
-
       </section>
 
     </main>
@@ -525,7 +649,7 @@
   <div class="modal-overlay" id="api-key-modal" role="dialog" aria-modal="true" aria-labelledby="api-modal-title" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title" id="api-modal-title">🗺 Google Maps Embed API Key</h2>
+        <h2 class="modal-title" id="api-modal-title">Google Maps Embed API Key</h2>
         <button class="modal-close-btn" id="api-modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
@@ -533,8 +657,8 @@
         <label class="ts-label" for="api-key-input">Embed API Key</label>
         <input type="text" id="api-key-input" class="input-text" placeholder="AIzaSy…" aria-label="Google Maps Embed API key" autocomplete="off" />
         <div class="modal-actions">
-          <button class="btn-primary btn-green" id="api-key-save-btn">💾 Save Key</button>
-          <button class="btn-sm btn-outline" id="api-key-clear-btn">🗑 Clear Key</button>
+          <button class="btn-primary btn-green" id="api-key-save-btn">Save Key</button>
+          <button class="btn-sm btn-outline" id="api-key-clear-btn">Clear Key</button>
           <button class="btn-sm btn-outline" id="api-modal-cancel-btn">Cancel</button>
         </div>
         <p class="modal-note">Your key is stored only in your browser's localStorage. Never shared or transmitted.</p>
@@ -546,11 +670,11 @@
   <div class="modal-overlay" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title" id="report-modal-title">📋 Report Street Condition</h2>
+        <h2 class="modal-title" id="report-modal-title">Report Street Condition</h2>
         <button class="modal-close-btn" id="report-modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
-        <div class="pii-notice">🔐 Zero-PII: Your identity is never attached to public reports.</div>
+        <div class="pii-notice">Zero-PII: Your identity is never attached to public reports.</div>
         <label class="ts-label" for="report-category">Category</label>
         <select id="report-category" class="input-select">
           <option value="Broken Streetlight">Broken Streetlight</option>
@@ -580,7 +704,7 @@
         <label class="ts-label" for="report-note">Optional Note</label>
         <textarea id="report-note" class="input-text" rows="3" placeholder="Brief description (optional)…" aria-label="Report note"></textarea>
         <div class="modal-actions">
-          <button class="btn-primary btn-blue" id="report-submit-btn" data-i18n="submitReport">Submit Report</button>
+          <button class="btn-primary btn-blue" id="report-submit-btn"><span data-i18n="submitReport">Submit Report</span></button>
           <button class="btn-sm btn-outline" id="report-cancel-btn">Cancel</button>
         </div>
       </div>
@@ -591,15 +715,13 @@
   <div class="modal-overlay" id="pocket-modal" role="dialog" aria-modal="true" aria-labelledby="pocket-modal-title" hidden>
     <div class="modal-card">
       <div class="modal-header">
-        <h2 class="modal-title" id="pocket-modal-title">📄 Offline Pocket Card</h2>
+        <h2 class="modal-title" id="pocket-modal-title">Offline Pocket Card</h2>
         <button class="modal-close-btn" id="pocket-modal-close" aria-label="Close modal">✕</button>
       </div>
       <div class="modal-body">
-        <div class="pocket-card-content" id="pocket-card-content">
-          <!-- Populated by JS -->
-        </div>
+        <div class="pocket-card-content" id="pocket-card-content"></div>
         <div class="modal-actions">
-          <button class="btn-primary btn-blue" id="pocket-copy-btn">📋 Copy Text</button>
+          <button class="btn-primary btn-blue" id="pocket-copy-btn">Copy Text</button>
           <button class="btn-sm btn-outline" id="pocket-close-btn">Close</button>
         </div>
       </div>
@@ -611,4 +733,3 @@
   <script src="app.js"></script>
 </body>
 </html>
-
