@@ -447,3 +447,4 @@ function initVault() {
 function saveVault(vault) {
   localStorage.setItem("saferoute_vault", JSON.stringify(vault));
 }
+

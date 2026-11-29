@@ -1240,3 +1240,4 @@ function escapeHtml(str) {
 function escapeAttr(str) {
   return String(str).replace(/"/g,"&quot;");
 }
+
